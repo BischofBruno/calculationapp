@@ -2,7 +2,8 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": "970bee99-761e-4115-a149-443c8ca33959"
   },
   "newProjectRoot": "projects",
   "projects": {
@@ -30,6 +31,8 @@
               }
             ],
             "styles": [
+              "node_modules/bulma/css/bulma.css",
+              "node_modules/uikit/dist/css/uikit.min.css",
               "src/styles.scss"
             ],
             "server": "src/main.server.ts",
