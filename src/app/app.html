@@ -1,11 +1,12 @@
 <div class="button-row">
       <button routerLink='/home' mat-raised-button >Home</button>
-      <button routerLink='/reihen2' mat-raised-button >Kleines 1x1 - 3 Levels</button>
-      <button routerLink='/configurationlevels' mat-raised-button>Levels ohne Benotung</button>
-      <button routerLink='/configurationtestlevels' mat-raised-button>Levels mit Benotung</button>
+      
+      <button routerLink='/reihen2' mat-raised-button >Kleines 1x1 - Level 2</button>
+      
+      <button routerLink='/exercise' mat-raised-button>Levels ohne Benotung</button>
+      <button routerLink='/exercise' mat-raised-button>Levels mit Benotung</button>
       <button routerLink='/configuration' mat-raised-button >Kopfrechnen ohne Benotung</button>
       <button routerLink='/configurationtest' mat-raised-button >Kopfrechnen mit Benotung</button>
 </div>
-<div>
-      <a routerLink='/configuration' mat-raised-button >Kopfrechnen ohne Benotung Komponente geht noch nicht, Routing? oder ?</a>
-</div>
+
+<router-outlet></router-outlet>

@@ -13,7 +13,7 @@ html {
         primary: mat.$azure-palette,
         tertiary: mat.$blue-palette,
       ),
-      typography: Roboto,
+      typography: Verdana,
       density: 0,
     )
   );
@@ -36,3 +36,26 @@ body {
   margin: 0;
   height: 100%;
 }
+
+@media print {
+  /* Drucken: Menüleiste, Header, Navigation und Buttons komplett ausblenden */
+  nav,
+  header,
+  .navbar,
+  .sidebar,
+  .no-print,
+  button {
+    display: none !important;
+  }
+}
+
+/* Drucken: Ränder und Seitengrösse (z. B. A4) festlegen */
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  body {
+    background: white;
+    color: black;
+  }

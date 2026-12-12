@@ -1,0 +1,162 @@
+<section class="hero is-primary is-small"> 
+  <!-- Hero head: will stick at the top -->
+  <div class="hero-head container has-text-centered">
+    <button class="button is-link is-medium" (click)="initialize2erReihe()">2er Reihe</button>
+    <button class="button is-link is-medium" (click)="initialize3erReihe()">3er Reihe</button>
+    <button class="button is-link is-medium" (click)="initialize4erReihe()">4er Reihe</button>
+    <button class="button is-link is-medium" (click)="initialize5erReihe()">5er Reihe</button>
+    <button class="button is-link is-medium" (click)="initialize6erReihe()">6er Reihe</button>
+    <button class="button is-link is-medium" (click)="initialize7erReihe()">7er Reihe</button>
+    <button class="button is-link is-medium" (click)="initialize8erReihe()">8er Reihe</button>
+    <button class="button is-link is-medium" (click)="initialize9erReihe()">9er Reihe</button>
+    <button class="button is-link is-medium" (click)="initialize10erReihe()">10er Reihe</button>
+  </div>
+
+  <div class="field is-horizontal">
+    <div class="field-label is-medium">
+      <label class="label">{{ arrayFaktor[0] }}  mal {{ reihe }} = ?</label>
+    </div>
+    <div class="field-body">
+      <div class="field">
+        <p class="control">
+          <input class="input is-medium" type="text" id="result1" [(ngModel)]="formData().result1" placeholder="..">
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="field is-horizontal">
+    <div class="field-label is-medium">
+      <label class="label">{{ arrayFaktor[1] }}  mal {{ reihe }} = ?</label>
+    </div>
+    <div class="field-body">
+      <div class="field">
+        <p class="control">
+          <input class="input is-medium" type="text" id="result2" [(ngModel)]="formData().result2" placeholder="..">
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="field is-horizontal">
+    <div class="field-label is-medium">
+      <label class="label">{{ arrayFaktor[2] }}  mal {{ reihe }} = ?</label>
+    </div>
+    <div class="field-body">
+      <div class="field">
+        <p class="control">
+          <input class="input is-medium" type="text" id="result3" [(ngModel)]="formData().result3" placeholder="..">
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="field is-horizontal">
+    <div class="field-label is-medium">
+      <label class="label">{{ arrayFaktor[3] }}  mal {{ reihe }} = ?</label>
+    </div>
+    <div class="field-body">
+      <div class="field">
+        <p class="control">
+          <input class="input is-medium" type="text" id="result4" [(ngModel)]="formData().result4" placeholder="..">
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="field is-horizontal">
+    <div class="field-label is-medium">
+      <label class="label">{{ arrayFaktor[4] }}  mal {{ reihe }} = ?</label>
+    </div>
+    <div class="field-body">
+      <div class="field">
+        <p class="control">
+          <input class="input is-medium" type="text" id="result5" [(ngModel)]="formData().result5" placeholder="..">
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="field is-horizontal">
+    <div class="field-label is-medium">
+      <label class="label">{{ arrayFaktor[5] }}  mal {{ reihe }} = ?</label>
+    </div>
+    <div class="field-body">
+      <div class="field">
+        <p class="control">
+          <input class="input is-medium" type="text" id="result6" [(ngModel)]="formData().result6" placeholder="..">
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="field is-horizontal">
+    <div class="field-label is-medium">
+      <label class="label">{{ arrayFaktor[6] }}  mal {{ reihe }} = ?</label>
+    </div>
+    <div class="field-body">
+      <div class="field">
+        <p class="control">
+          <input class="input is-medium" type="text" id="result7" [(ngModel)]="formData().result7" placeholder="..">
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="field is-horizontal">
+    <div class="field-label is-medium">
+      <label class="label">{{ arrayFaktor[7] }}  mal {{ reihe }} = ?</label>
+    </div>
+    <div class="field-body">
+      <div class="field">
+        <p class="control">
+          <input class="input is-medium" type="text" id="result8" [(ngModel)]="formData().result8" placeholder="..">
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="field is-horizontal">
+    <div class="field-label is-medium">
+      <label class="label">{{ arrayFaktor[8] }}  mal {{ reihe }} = ?</label>
+    </div>
+    <div class="field-body">
+      <div class="field">
+        <p class="control">
+          <input class="input is-medium" type="text" id="result9" [(ngModel)]="formData().result9" placeholder="..">
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="field is-horizontal">
+    <div class="field-label is-medium">
+      <label class="label">{{ arrayFaktor[9] }}  mal {{ reihe }} = ?</label>
+    </div>
+    <div class="field-body">
+      <div class="field">
+        <p class="control">
+          <input class="input is-medium" type="text" id="result10" [(ngModel)]="formData().result10" placeholder="..">
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <article class="message is-link has-text-centered">
+    <div class="message-body is-hidden" id="message-right">
+      Alle Resultate sind korrekt! Du hast die {{ reihe }} Reihe erfolgreich gemeistert!
+    </div>
+    <div class="message-body is-visible" id="message-false">
+      Nicht alle Ergebnisse sind korrekt. Arbeite weiter daran!!
+    </div>
+  </article>
+  
+  <!-- Hero footer: will stick at the bottom -->
+  <div class="hero-foot">
+    <div class="container has-text-centered">
+      <button class="button is-link is-large" (click)="checkResults()">Ergebnisse prüfen</button>
+    </div>
+  </div>
+</section>
+
+<router-outlet></router-outlet>

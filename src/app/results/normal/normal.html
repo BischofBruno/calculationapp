@@ -1,0 +1,87 @@
+<div class="print-area">
+  
+  <div class="container mt-4">
+    <div class="columns has-background-success">
+      <div class="column is-one-third is-size-6"><strong>Kopfrechnen mit persönlichen Einstellungen</strong></div>
+      <div class="column is-auto is-size-4"><strong>Resultate</strong></div>
+    </div>
+  </div>
+
+  <div class="container mt-4">
+    <div class="columns has-background-success">
+      <div class="column is-one-third is-size-6">Anzahl gelöste Aufgaben</div>
+      <div class="column is-auto is-size-6"><strong>{{ this.actualTaskNumber }}</strong></div>
+    </div>
+  </div>
+  
+  <div class="container mt-4">
+    <div class="columns has-background-success">
+      <div class="column is-one-third is-size-6">Richtig gelöste Aufgaben</div>
+      <div class="column is-auto is-size-6"><strong>{{ this.actualCorrect }}</strong></div>
+    </div>
+  </div>
+  
+  <div class="container mt-4">
+    <div class="columns has-background-success">
+      <div class="column is-one-third is-size-6">Falsch gelöste Aufgaben</div>
+      <div class="column is-auto is-size-6"><strong>{{ this.actualFalse }}</strong></div>
+    </div>
+  </div>
+
+  <div class="container mt-4">
+    <div class="columns has-background-success">
+      <div class="column is-one-third is-size-6">Übungszeit mm:ss</div>
+      <div class="column is-auto is-size-6"><strong> {{ formattedTime() }} </strong></div>
+    </div>
+  </div>
+
+  <div class="container mt-4">
+    <div class="columns has-background-info">
+      <div class="column is-one-third is-size-6">Summanden</div>
+      <div class="column is-auto is-size-6">{{ summandMin }} bis {{ summandMax }}</div>
+    </div>
+  </div>
+  
+  <div class="container mt-4">
+    <div class="columns has-background-info">
+      <div class="column is-one-third is-size-6">Minuend</div>
+      <div class="column is-auto is-size-6">{{ minuendMin }} bis {{ minuendMax }}</div>
+    </div>
+  </div>
+  
+  <div class="container mt-4">
+    <div class="columns has-background-info">
+      <div class="column is-one-third is-size-6">Subtrahend</div>
+      <div class="column is-auto is-size-6">{{ subtrahendMin }} bis {{ subtrahendMax }}</div>
+    </div>
+  </div>
+  
+  <div class="container mt-4">
+    <div class="columns has-background-info">
+      <div class="column is-one-third is-size-6">Faktoren</div>
+      <div class="column is-auto is-size-6">{{ faktorMin }} bis {{ faktorMax }}</div>
+    </div>
+  </div>
+  
+  <div class="container mt-4">
+    <div class="columns has-background-info">
+      <div class="column is-one-third is-size-6">Divisor</div>
+      <div class="column is-auto is-size-6">{{ divisorMin }} bis {{ divisorMax }}</div>
+    </div>
+  </div>
+  
+  <div class="container mt-4">
+    <div class="columns has-background-info">
+      <div class="column is-one-third is-size-6">Anzahl der Operationen</div>
+      <div class="column is-auto is-size-6">{{ numberOperation }}</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="container mt-4">
+  <div class="container has-text-centered">
+    <button class="button is-info is-size-4" (click)="printOrSavePdf()">Drucken / Als PDF speichern</button>
+  </div>
+</div>
+  

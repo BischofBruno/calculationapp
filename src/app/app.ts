@@ -1,9 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { RouterLink } from '@angular/router';
+import { RouterModule } from '@angular/router';
+
 
 
 @Component({
-  imports: [MatButtonModule],
+  imports: [MatButtonModule, RouterLink, RouterModule], 
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

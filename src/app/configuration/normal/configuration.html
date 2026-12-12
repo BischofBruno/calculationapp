@@ -1,0 +1,33 @@
+<section class="hero is-primary is-small"> 
+  <div class="has-background-link">
+    <p class="title is-2 is-info has-text-centered">Einstellungen</p>
+    <p class="subtitle is-4 is-info has-text-centered">Hier kannst du persönliche Einstellungen wählen.</p>
+  </div>
+
+  <p class="px-1"></p>
+
+
+  <div class="hero-head container is-vcentered">
+      <div class="container is-normal">
+        <label class="label">
+          @for (entry of values; track entry; let i = $index) {
+            <tr>
+              <td>{{ entry.text }}</td>
+              <td>
+                <fieldset>
+                  <input matInput [(ngModel)]="entry.value" class="input is-primary" placeholder="">
+                </fieldset>
+              </td>
+            </tr>
+          }
+        </label>
+      </div>
+    </div>
+
+    <div class="container has-text-centered">
+      <button class="button is-link is-large" mat-button (click)="buttonClick()">Änderungen übernehmen und üben</button>
+    </div>
+
+</section>
+
+<router-outlet></router-outlet>
