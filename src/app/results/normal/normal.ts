@@ -2,10 +2,10 @@ import { Component, OnInit, inject, PLATFORM_ID, computed,  } from '@angular/cor
 import { CoreService } from '../../services/core.service';
 import { FormType } from '../../configuration/form-type';
 import { Router } from '@angular/router';
-import { isPlatformBrowser } from '@angular/common';
+import { DatePipe, isPlatformBrowser } from '@angular/common';
 
 @Component({
-  imports: [],
+  imports: [ DatePipe ],
   selector: 'app-normal',
   styleUrl: './normal.scss',
   templateUrl: './normal.html',
@@ -25,8 +25,11 @@ export class Normal implements OnInit  {
   private faktorMax!: number;
   private divisorMin!: number;
   private divisorMax!: number;
+  private name!: String;
   
   private values!: FormType[];
+
+  jetzt = new Date();
 
   private secondsTimer!: number;
 
@@ -65,17 +68,18 @@ export class Normal implements OnInit  {
   ngOnInit(): void {
     this.values = this.coreService.getConfig();
     
-    this.summandMin = Number(this.values[0].value);
-    this.summandMax = Number(this.values[1].value);
-    this.minuendMin = Number(this.values[2].value);
-    this.minuendMax = Number(this.values[3].value);
-    this.subtrahendMin = Number(this.values[4].value);
-    this.subtrahendMax = Number(this.values[5].value);
-    this.faktorMin = Number(this.values[6].value);
-    this.faktorMax = Number(this.values[7].value);
-    this.divisorMin = Number(this.values[8].value);
-    this.divisorMax = Number(this.values[9].value);
-    this.numberOperation = Number(this.values[10].value);
+    this.name = String(this.values[0].value);
+    this.summandMin = Number(this.values[1].value);
+    this.summandMax = Number(this.values[2].value);
+    this.minuendMin = Number(this.values[3].value);
+    this.minuendMax = Number(this.values[4].value);
+    this.subtrahendMin = Number(this.values[5].value);
+    this.subtrahendMax = Number(this.values[6].value);
+    this.faktorMin = Number(this.values[7].value);
+    this.faktorMax = Number(this.values[8].value);
+    this.divisorMin = Number(this.values[9].value);
+    this.divisorMax = Number(this.values[10].value);
+    this.numberOperation = Number(this.values[11].value);
   }
 
   private formatDuration(seconds: number): string {
@@ -90,4 +94,3 @@ export class Normal implements OnInit  {
   }
 
 }
-

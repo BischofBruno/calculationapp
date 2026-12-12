@@ -1,8 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Injectable } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { finalize } from 'rxjs';
 import { CoreService } from '../../services/core.service';
 import { FormsModule } from '@angular/forms';
 import { RouterOutlet } from '@angular/router';
 import { Router } from '@angular/router';
+
+@Injectable({
+  providedIn: 'root'
+})
 
 
 @Component({
@@ -11,11 +17,14 @@ import { Router } from '@angular/router';
   styleUrl: './configuration.scss',
   templateUrl: './configuration.html',
 })
+
+
 export class Configuration implements OnInit {
 
-  public values: ReturnType<CoreService['getConfig']> = [];
+  private values: ReturnType<CoreService['getConfig']> = [];
 
   constructor(
+    
     private router: Router,
     private coreService: CoreService) { }
 

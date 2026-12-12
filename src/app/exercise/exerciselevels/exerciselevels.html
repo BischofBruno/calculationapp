@@ -1,1 +1,59 @@
-<p>exerciselevels works!</p>
+<div class="container">
+  <div class="notification is-primary">
+    <h2>Rechnung</h2>
+  </div>
+</div>
+
+<div class="container">
+  <div class="notification is-link">
+    <h2 class="title"> {{ task.arg1 }} {{ task.operand }} {{ task.arg2 }} = </h2>
+  </div>
+</div>
+
+<div class="container">
+  <div class="notification is-primary">
+    <h2>Dein Resultat</h2>
+    <button class="button is-link" (click)="buttonClick()">dann Return oder Click me!</button>
+    <input class="input is-large" (keydown.enter)="buttonClick()" [value]="textfield" (input)="textfield = $any($event.target).value" placeholder="">
+  </div>
+</div>
+
+<div class="container">
+  <div class="notification is-primary is-small" placeholder="">
+    {{ meldung }}
+  </div>
+</div>  
+  
+<div class="container">
+  <div class="notification is-primary is-small">
+    <app-timer></app-timer>
+  </div>
+</div>
+
+<div class="container mt-4">
+  <div class="columns has-background-primary has-text-black">
+    <div class="column is-one-sixth">Anzahl gestellter Aufgaben</div>
+    <div class="column is-one-sixth">{{ this.actualTaskNumber }}</div>
+    <div class="column is-one-sixth">Richtig gelöste Aufgaben</div>
+    <div class="column is-one-sixth">{{ this.actualCorrect }}</div>
+    <div class="column is-one-sixth">Falsch gelöste Aufgaben</div>
+    <div class="column is-one-sixth">{{ this.actualFalse }}</div>
+  </div>
+</div> 
+
+<div class="container mt-4">
+  <div class="columns has-background-link has-text-white">
+    <div class="column is-one-sixth">Level</div>
+    <div class="column is-one-sixth">{{ level }}</div>
+    <div class="column is-one-sixth">Operationen</div>
+    <div class="column is-one-sixth">{{ operationen }}</div>
+    <div class="column is-one-sixth">Zahlenraum</div>
+    <div class="column is-one-sixth">{{ zahlenraum }}</div>
+  </div>
+</div>
+  
+<div class="container mt-4">
+  <div class="container has-text-centered">
+  <button class="button is-link is-large" mat-button (click)="zumResultat()">Übung abschliessen und zum Resultat ...</button>
+  </div>
+</div>

@@ -37,6 +37,7 @@ export class Exercise implements OnInit {
   private faktorMax!: number;
   private divisorMin!: number;
   private divisorMax!: number;
+  private name!: string;
 
   public meldung!: string;
   public istRichtig!: boolean;
@@ -56,17 +57,18 @@ export class Exercise implements OnInit {
     this.actualFalse = 0;
     this.textfield = '';
 
-    this.summandMin = Number(this.values[0].value);
-    this.summandMax = Number(this.values[1].value);
-    this.minuendMin = Number(this.values[2].value);
-    this.minuendMax = Number(this.values[3].value);
-    this.subtrahendMin = Number(this.values[4].value);
-    this.subtrahendMax = Number(this.values[5].value);
-    this.faktorMin = Number(this.values[6].value);
-    this.faktorMax = Number(this.values[7].value);
-    this.divisorMin = Number(this.values[8].value);
-    this.divisorMax = Number(this.values[9].value);
-    this.numberOperation = Number(this.values[10].value);
+    this.name = String(this.values[0].value);
+    this.summandMin = Number(this.values[1].value);
+    this.summandMax = Number(this.values[2].value);
+    this.minuendMin = Number(this.values[3].value);
+    this.minuendMax = Number(this.values[4].value);
+    this.subtrahendMin = Number(this.values[5].value);
+    this.subtrahendMax = Number(this.values[6].value);
+    this.faktorMin = Number(this.values[7].value);
+    this.faktorMax = Number(this.values[8].value);
+    this.divisorMin = Number(this.values[9].value);
+    this.divisorMax = Number(this.values[10].value);
+    this.numberOperation = Number(this.values[11].value);
         
     this.createExercise();
    }

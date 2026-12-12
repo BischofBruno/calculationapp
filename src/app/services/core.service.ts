@@ -1,3 +1,4 @@
+
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
@@ -6,18 +7,17 @@ import { FormType } from '../configuration/form-type';
 import { signal } from '@angular/core';
 
 
-
 @Injectable({
   providedIn: 'root',
 })
 
 export class CoreService {
-
+  
   private defaultValues: FormType[];
 
   constructor(private http: HttpClient) {
-    sessionStorage.clear();
     this.defaultValues = [];
+    this.defaultValues.push(new FormType('Gib hier deinen Namen ein', "NoName"));
     this.defaultValues.push(new FormType('Wie gross sollen die Summanden mindestens sein?', "10"));
     this.defaultValues.push(new FormType('Wie gross dürfen die Summanden höchstens sein?', "400"));
     this.defaultValues.push(new FormType('Wie gross soll der Minuend mindestens sein?', "30"));
@@ -31,13 +31,14 @@ export class CoreService {
     this.defaultValues.push(new FormType('alle(4), ohne Div(3), Add/Subt(2), nur Add(1)', "4"));
   }
 
+  
   public getExercise(): Promise<ExerciseConfig> {
     return firstValueFrom(this.http.get<ExerciseConfig>('/assets/exercise-config.json'));
   }
 
-  public saveConfig(values: FormType[]): void {
+  public saveConfig(values: FormType[]) {
     sessionStorage.setItem('values', JSON.stringify(values));
-  }
+    }
 
   public getConfig(): FormType[] {
     const values = sessionStorage.getItem('values');
@@ -51,7 +52,5 @@ export class CoreService {
 
   public getValuesSignal() {
   return this.valuesSignal.asReadonly();
+  }
 }
-
-}
-

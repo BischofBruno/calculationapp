@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable} from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { ExerciseConfig } from '../interfaces/exercise-config';
@@ -13,10 +14,10 @@ import { signal } from '@angular/core';
 
 
 export class TestService {
+  
     private defaultValues: FormType[];
   
     constructor(private http: HttpClient) {
-      sessionStorage.clear();
       this.defaultValues = [];
       this.defaultValues.push(new FormType('Wie lang soll der Test dauern, in Minuten?', "10"));
       this.defaultValues.push(new FormType('Gib hier deinen Namen ein', "NoName"));
@@ -57,5 +58,5 @@ export class TestService {
 
   public getValuesSignal() {
   return this.valuesSignal.asReadonly();
-}
+  }
 }

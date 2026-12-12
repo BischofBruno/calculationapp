@@ -1,12 +1,14 @@
-<div class="button-row">
-      <button routerLink='/home' mat-raised-button >Home</button>
-      
-      <button routerLink='/reihen2' mat-raised-button >Kleines 1x1 - Level 2</button>
-      
-      <button routerLink='/exercise' mat-raised-button>Levels ohne Benotung</button>
-      <button routerLink='/exercise' mat-raised-button>Levels mit Benotung</button>
-      <button routerLink='/configuration' mat-raised-button >Kopfrechnen ohne Benotung</button>
-      <button routerLink='/configurationtest' mat-raised-button >Kopfrechnen mit Benotung</button>
-</div>
+<nav class="uk-navbar-container uk-margin" uk-navbar>
+    <div class="uk-navbar-left uk-margin-left">
+        <ul class="uk-navbar-nav">
+            <li class="uk-active"><a routerLink='/home'>Home</a></li>
+            <li><a routerLink='/reihen2'>Kleines 1x1 - Level 2</a></li>
+            <li><a routerLink='/configurationlevels'>Levels ohne Benotung</a></li>
+            <li><a routerLink='/configurationtestlevels'>Levels mit Benotung</a></li>
+            <li><a routerLink='/configuration'>Kopfrechnen ohne Benotung</a></li>
+            <li><a routerLink='/configurationtest'>Kopfrechnen mit Benotung</a></li>
+        </ul>
+    </div>
+</nav>
 
 <router-outlet></router-outlet>

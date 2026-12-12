@@ -1,1 +1,80 @@
-<p>configurationtestlevels works!</p>
+<section class="hero is-primary is-small"> 
+  <div class="has-background-link">
+    <p class="title is-1 is-info has-text-centered mt-2">Einstellungen</p>
+  </div>
+
+  <p class="px-1"></p>
+  
+<div class="hero-head container is-vcentered">
+      <div class="container is-normal">
+        <p class="subtitle is-4 is-info has-text-centered">Tage deinen Namen ein und wähle danach dein Level</p>
+        <label class="label">
+          @for (entry of values; track entry; let i = $index) {
+            <tr>
+              <td>{{ entry.text }}</td>
+              <td>
+                <fieldset>
+                  <input matInput [(ngModel)]="entry.value" class="input is-primary" placeholder="">
+                </fieldset>
+              </td>
+            </tr>
+          }
+        </label>
+      </div>
+    </div>
+
+</section>
+
+<div class="hero-head container has-text-centered mt-6">
+    <button class="button is-link is-medium" (click)="l1()">Level 1</button>
+    <button class="button is-link is-medium" (click)="l2()">Level 2</button>
+    <button class="button is-link is-medium" (click)="l3()">Level 3</button>
+    <button class="button is-link is-medium" (click)="l4()">Level 4</button>
+    <button class="button is-link is-medium" (click)="l5()">Level 5</button>
+    <button class="button is-link is-medium" (click)="l6()">Level 6</button>
+    <button class="button is-link is-medium" (click)="l7()">Level 7</button>
+</div>
+
+<div class="hero-head container has-text-centered mt-4">
+    <button class="button is-link is-medium" (click)="l8()">Level 8</button>
+    <button class="button is-link is-medium" (click)="l9()">Level 9</button>
+    <button class="button is-link is-medium" (click)="l10()">Level 10</button>
+    <button class="button is-link is-medium" (click)="l11()">Level 11</button>
+    <button class="button is-link is-medium" (click)="l12()">Level 12</button>
+    <button class="button is-link is-medium" (click)="l13()">Level 13</button>
+    <button class="button is-link is-medium" (click)="l14()">Level 14</button>
+</div>
+
+<div class="hero-head container has-text-centered mt-4">
+    <button class="button is-link is-medium" (click)="l15()">Level 15</button>
+    <button class="button is-link is-medium" (click)="l16()">Level 16</button>
+    <button class="button is-link is-medium" (click)="l17()">Level 17</button>
+    <button class="button is-link is-medium" (click)="l18()">Level 18</button>
+    <button class="button is-link is-medium" (click)="l19()">Level 19</button>
+    <button class="button is-link is-medium" (click)="l20()">Level 20</button>
+</div>
+
+<div class="container mt-6">
+    <div class="columns has-background-info">
+      <div class="column is-one-third is-size-6">Level</div>
+      <div class="column is-auto is-size-6">{{ level }}</div>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <div class="columns has-background-info">
+      <div class="column is-one-third is-size-6">Operationen</div>
+      <div class="column is-auto is-size-6">{{ operationen }}</div>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <div class="columns has-background-info">
+      <div class="column is-one-third is-size-6">Zahlenraum</div>
+      <div class="column is-auto is-size-6">{{ zahlenraum }}</div>
+    </div>
+</div>
+
+<div class="container has-text-centered mt-6">
+    <button class="button is-link is-large" mat-button (click)="buttonClick()">Änderungen übernehmen und üben</button>
+</div>

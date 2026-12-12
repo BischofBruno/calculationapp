@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
   templateUrl: './configurationtest.html',
 })
 export class Configurationtest {
-  public values: ReturnType<TestService['getConfig']> = [];
+  private values: ReturnType<TestService['getConfig']> = [];
 
   
   constructor(
@@ -27,7 +27,7 @@ export class Configurationtest {
   public buttonClick() {
     this.testService.saveConfig(this.values);
     
-    this.router.navigate(['/testclass']);
+    this.router.navigate(['/exercisetest']);
     
   }
 
