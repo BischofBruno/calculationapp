@@ -1,1 +1,85 @@
-<p>exercisetestlevels works!</p>
+<div class="container">
+  <div class="notification is-primary">
+    <h2>Rechnung</h2>
+  </div>
+</div>
+
+<div class="container">
+  <div class="notification is-link">
+    <h2 class="title"> {{ task.arg1 }} {{ task.operand }} {{ task.arg2 }} = </h2>
+  </div>
+</div>
+
+<div class="container">
+  <div class="notification is-primary">
+    <h2>Dein Resultat</h2>
+    <button class="button is-link" (click)="buttonClick()">dann Return oder Click me!</button>
+    <input class="input is-large" (keydown.enter)="buttonClick()" [value]="textfield" (input)="textfield = $any($event.target).value" placeholder="">
+  </div>
+</div>
+
+<div class="container">
+  <div class="notification is-primary is-small" placeholder="">
+    {{ meldung }}
+  </div>
+</div>  
+  
+<div class="container">
+  <div class="notification is-primary is-small">
+    <app-countertestlevel></app-countertestlevel>
+  </div>
+</div>
+
+<div class="container mt-4">
+  <div class="columns has-background-primary has-text-black">
+    <div class="column is-one-quarter">Erreichte Punkte</div>
+    <div class="column is-one-quarter">{{ this.actualPunkte }}</div>
+    <div class="column is-one-quarter">Anzahl gestellter Aufgaben</div>
+    <div class="column is-one-quarter">{{ this.actualTaskNumber }}</div>
+  </div>
+  <div class="columns has-background-primary has-text-black">
+    <div class="column is-one-quarter">Richtig gelöste Aufgaben</div>
+    <div class="column is-one-quarter">{{ this.actualCorrect }}</div>
+    <div class="column is-one-quarter">Falsch gelöste Aufgaben</div>
+    <div class="column is-one-quarter">{{ this.actualFalse }}</div>
+  </div>
+</div>
+
+<div class="container mt-4">
+  <div class="columns has-background-link has-text-white">
+    <div class="column is-one-sixth">Summanden</div>
+    <div class="column is-one-sixth">{{ summandMin }} bis {{ summandMax }}</div>
+    <div class="column is-one-sixth">Minuend</div>
+    <div class="column is-one-sixth">{{ minuendMin }} bis {{ minuendMax }}</div>
+    <div class="column is-one-sixth">Subtrahend</div>
+    <div class="column is-one-sixth">{{ subtrahendMin }} bis {{ subtrahendMax }}</div>
+  </div>
+
+  <div class="columns has-background-link has-text-white">
+    <div class="column is-one-sixth">Faktoren</div>
+    <div class="column is-one-sixth">{{ faktorMin }} bis {{ faktorMax }}</div>
+    <div class="column is-one-sixth">Divisor</div>
+    <div class="column is-one-sixth">{{ divisorMin }} bis {{ divisorMax }}</div>
+    <div class="column is-one-sixth">Anzahl der Operationen</div>
+    <div class="column is-one-sixth">{{ numberOperation }}</div>
+  </div>
+
+  <div class="columns has-background-link has-text-white">
+    <div class="column is-one-sixth">Dein Name</div>
+    <div class="column is-one-sixth"> Name folgt </div>
+    <div class="column is-one-sixth">Zeit</div>
+    <div class="column is-one-sixth">6 Minuten</div>
+    <div class="column is-one-sixth">Pro richtige Aufgabe</div>
+    <div class="column is-one-sixth">{{ this.plusPunkte }} Pluspunkt(e)</div>
+  </div>
+
+  <div class="columns has-background-link has-text-white">
+    <div class="column is-one-sixth">Pro falsche Aufgabe</div>
+    <div class="column is-one-sixth">{{ this.minusPunkte }} Minuspunkt(e)</div>
+    <div class="column is-one-sixth">Für eine Note 6 benötigst du</div>
+    <div class="column is-one-sixth">{{ this.punkteNoteSechs }} Punkte</div>
+    <div class="column is-one-sixth">Für eine Note 4 benötigst du</div>
+    <div class="column is-one-sixth">{{ this.punkteNoteVier }} Punkte</div>
+  </div>
+</div>
+  

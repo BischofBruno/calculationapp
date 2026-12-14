@@ -1,5 +1,4 @@
 import { Component, OnInit, inject, PLATFORM_ID, computed,  } from '@angular/core';
-import { CoreService } from '../../services/core.service';
 import { FormType } from '../../configuration/form-type';
 import { Router } from '@angular/router';
 import { DatePipe, isPlatformBrowser } from '@angular/common';

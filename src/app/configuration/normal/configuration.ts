@@ -6,6 +6,14 @@ import { FormsModule } from '@angular/forms';
 import { RouterOutlet } from '@angular/router';
 import { Router } from '@angular/router';
 
+declare module '../../services/core.service' {
+  interface CoreService {
+    getConfig(): any[];
+    saveConfig(values: any[]): void;
+    resetFormData(): void;
+  }
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -31,6 +39,10 @@ export class Configuration implements OnInit {
     ngOnInit() {
     this.values = this.coreService.getConfig();
     
+  }
+
+  ngOnDestroy() {
+    this.coreService.resetFormData?.();
   }
 
   public buttonClick() {

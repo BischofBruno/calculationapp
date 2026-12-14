@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { ExerciseTask } from '../../interfaces/exercise-task';
-import { FormType } from '../../configuration/form-type';
 import { Router } from '@angular/router';
 import { Timer } from '../../time/timer/timer';
 

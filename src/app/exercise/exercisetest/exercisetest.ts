@@ -3,15 +3,16 @@ import { Router } from '@angular/router';
 import { TestService } from '../../services/test.service';
 import { ExerciseTask } from '../../interfaces/exercise-task';
 import { FormType } from '../../configuration/form-type';
-import { FormsModule } from '@angular/forms';
 import { Counter } from '../../time/counter/counter';
+import { FormsModule } from '@angular/forms'; 
 
 @Component({
-  imports: [FormsModule, Counter],
+  imports: [ Counter, FormsModule],
   selector: 'app-exercisetest',
   styleUrl: './exercisetest.scss',
   templateUrl: './exercisetest.html',
 })
+
 export class Exercisetest implements OnInit, OnDestroy {
   private task!: ExerciseTask;
   private textfield!: string;
@@ -50,7 +51,7 @@ export class Exercisetest implements OnInit, OnDestroy {
   public meldung!: string;
   public istRichtig!: boolean;
 
-  private values!: FormType[]; 
+  private valuesTest!: FormType[]; 
   
   private results!: [];
 
@@ -59,7 +60,7 @@ export class Exercisetest implements OnInit, OnDestroy {
     private testService: TestService) {  }
    
     ngOnInit() {
-      this.values = this.testService.getConfig();
+      this.valuesTest = this.testService.getConfig();
       this.actualTaskNumber = 0;
       this.actualCorrect = 0;
       this.actualFalse = 0;
@@ -71,23 +72,23 @@ export class Exercisetest implements OnInit, OnDestroy {
       this.textfield = '';
       
         
-      this.counter = Number(this.values[0].value)*60;
-      this.name = String(this.values[1].value);
-      this.plusPunkte = Number(this.values[2].value);
-      this.minusPunkte = Number(this.values[3].value);
-      this.punkteNoteSechs = Number(this.values[4].value);
-      this.punkteNoteVier = Number(this.values[5].value);
-      this.summandMin = Number(this.values[6].value);
-      this.summandMax = Number(this.values[7].value);
-      this.minuendMin = Number(this.values[8].value);
-      this.minuendMax = Number(this.values[9].value);
-      this.subtrahendMin = Number(this.values[10].value);
-      this.subtrahendMax = Number(this.values[11].value);
-      this.faktorMin = Number(this.values[12].value);
-      this.faktorMax = Number(this.values[13].value);
-      this.divisorMin = Number(this.values[14].value);
-      this.divisorMax = Number(this.values[15].value);
-      this.numberOperation = Number(this.values[16].value);
+      this.counter = Number(this.valuesTest[0].value)*60;
+      this.name = String(this.valuesTest[1].value);
+      this.plusPunkte = Number(this.valuesTest[2].value);
+      this.minusPunkte = Number(this.valuesTest[3].value);
+      this.punkteNoteSechs = Number(this.valuesTest[4].value);
+      this.punkteNoteVier = Number(this.valuesTest[5].value);
+      this.summandMin = Number(this.valuesTest[6].value);
+      this.summandMax = Number(this.valuesTest[7].value);
+      this.minuendMin = Number(this.valuesTest[8].value);
+      this.minuendMax = Number(this.valuesTest[9].value);
+      this.subtrahendMin = Number(this.valuesTest[10].value);
+      this.subtrahendMax = Number(this.valuesTest[11].value);
+      this.faktorMin = Number(this.valuesTest[12].value);
+      this.faktorMax = Number(this.valuesTest[13].value);
+      this.divisorMin = Number(this.valuesTest[14].value);
+      this.divisorMax = Number(this.valuesTest[15].value);
+      this.numberOperation = Number(this.valuesTest[16].value);
    
       this.createExercise();
     }

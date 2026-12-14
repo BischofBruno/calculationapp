@@ -3,15 +3,16 @@ import { Router } from '@angular/router';
 import { CoreService } from '../../../services/core.service';
 import { ExerciseTask } from '../../../interfaces/exercise-task';
 import { FormType } from '../../../configuration/form-type';
-import { FormsModule } from '@angular/forms';
 import { Timer } from '../../../time/timer/timer';
+import { FormsModule } from '@angular/forms'; 
 
 @Component({
-  imports: [FormsModule, Timer],
+  imports: [ Timer, FormsModule ],
   selector: 'app-exercise',
   styleUrl: './exercise.scss',
   templateUrl: './exercise.html',
 })
+
 export class Exercise implements OnInit {
   private task!: ExerciseTask;
   private textfield!: string;

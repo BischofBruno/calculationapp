@@ -1,1 +1,87 @@
-<p>resultstestlevels works!</p>
+<div class="print-area">
+
+<div class="container mt-4">
+    <div class="columns has-background-success">
+        <div class="column is-one-third is-size-4"><strong>Übung mit Level</strong></div>
+          <div class="column is-auto is-size-4"><strong>{{ name }}</strong></div>
+    </div>
+</div>
+
+<div class="container mt-6">
+    <div class="columns has-background-success">
+      <div class="column is-one-third is-size-6">Erzielte Note</div>
+      <div class="column is-auto is-size-6"><strong>{{ note }}</strong></div>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <div class="columns has-background-success">
+      <div class="column is-one-third is-size-6">Erreichte Punkte</div>
+      <div class="column is-auto is-size-6"><strong>{{ this.punkte }}</strong></div>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <div class="columns has-background-success">
+      <div class="column is-one-third is-size-6">Anzahl gelöste Aufgaben</div>
+      <div class="column is-auto is-size-6"><strong>{{ actualTaskNumber }}</strong></div>
+    </div>
+</div>
+  
+<div class="container mt-4">
+    <div class="columns has-background-success">
+      <div class="column is-one-third is-size-6">Richtig gelöste Aufgaben</div>
+      <div class="column is-auto is-size-6"><strong>{{ actualCorrect }}</strong></div>
+    </div>
+</div>
+  
+<div class="container mt-4">
+    <div class="columns has-background-success">
+      <div class="column is-one-third is-size-6">Falsch gelöste Aufgaben</div>
+      <div class="column is-auto is-size-6"><strong>{{ actualFalse }}</strong></div>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <div class="columns has-background-success">
+      <div class="column is-one-third is-size-6">Zeit mm:ss</div>
+      <div class="column is-auto is-size-6"><strong> {{ formattedTime() }} </strong></div>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <div class="columns has-background-success">
+      <div class="column is-one-third is-size-6">Datum</div>
+      <div class="column is-auto is-size-6"><strong> {{ jetzt | date:"EEEE, d. MMMM yyyy 'um' HH:mm 'Uhr'" }} </strong></div>
+    </div>
+</div>
+
+<div class="container mt-6">
+    <div class="columns has-background-info">
+      <div class="column is-one-third is-size-6">Level</div>
+      <div class="column is-auto is-size-6">{{ level }}</div>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <div class="columns has-background-info">
+      <div class="column is-one-third is-size-6">Operationen</div>
+      <div class="column is-auto is-size-6">{{ Operationen }}</div>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <div class="columns has-background-info">
+      <div class="column is-one-third is-size-6">Zahlenraum</div>
+      <div class="column is-auto is-size-6">{{ zahlenraum }}</div>
+    </div>
+</div>
+
+</div>
+
+<div class="container mt-6">
+  <div class="container has-text-centered">
+    <button class="button is-info is-size-4" (click)="printOrSavePdf()">Drucken / Als PDF speichern</button>
+  </div>
+</div>
+

@@ -23,11 +23,11 @@ export class TestlevelsService {
   }
 
   public saveConfig(values: FormType[]) {
-    sessionStorage.setItem('values', JSON.stringify(values));
+    sessionStorage.setItem('valuesTestLevels', JSON.stringify(values));
     }
 
   public getConfig(): FormType[] {
-    const values = sessionStorage.getItem('values');
+    const values = sessionStorage.getItem('valuesTestLevels');
     if (values !== null && values !== undefined && values.length > 0) {
       return JSON.parse(values) as FormType[];
     }
