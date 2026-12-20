@@ -85,7 +85,7 @@ export class Resultstest implements OnInit {
     this.actualCorrect = JSON.parse(sessionStorage.getItem('actualCorrect') ?? '0'); 
     this.actualFalse = JSON.parse(sessionStorage.getItem('actualFalse') ?? '0');
     this.punkte = JSON.parse(sessionStorage.getItem('punkte') ?? '0');
-    // this.note = JSON.parse(sessionStorage.getItem('note') ?? '0'); Note wird weiter oben bestimmt, je nachdem, ob ein Wert vorliegt!
+    this.note = JSON.parse(sessionStorage.getItem('note') ?? '0'); // Note wird weiter oben bestimmt, je nachdem, ob ein Wert vorliegt!
        
   
     this.values = this.TestService.getConfig();

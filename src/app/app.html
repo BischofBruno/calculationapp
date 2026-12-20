@@ -1,14 +1,25 @@
-<nav class="uk-navbar-container uk-margin" uk-navbar>
-    <div class="uk-navbar-left uk-margin-left">
-        <ul class="uk-navbar-nav">
-            <li class="uk-active"><a routerLink='/home'>Home</a></li>
-            <li><a routerLink='/reihen2'>Kleines 1x1 - Level 2</a></li>
-            <li><a routerLink='/configurationlevels'>Levels ohne Benotung</a></li>
-            <li><a routerLink='/configurationtestlevels'>Levels mit Benotung</a></li>
-            <li><a routerLink='/configuration'>Kopfrechnen ohne Benotung</a></li>
-            <li><a routerLink='/configurationtest'>Kopfrechnen mit Benotung</a></li>
-        </ul>
+<nav class="navbar is-light mx-4" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" 
+       [class.is-active]="isMenuOpen"
+       (click)="toggleMenu()" 
+       aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+
+  <div class="navbar-menu" [class.is-active]="isMenuOpen">
+    <div class="navbar-start">
+      <a class="navbar-item" routerLink="/home">Home</a>
+      <a class="navbar-item" routerLink="/configuration">Kopfrechnen ohne Benotung</a>
+      <a class="navbar-item" routerLink="/configurationtest">Kopfrechnen mit Benotung</a>
+      <a class="navbar-item" routerLink="/configurationlevels">Levels ohne Benotung</a>
+      <a class="navbar-item" routerLink="/configurationtestlevels">Levels mit Benotung</a>
+      <a class="navbar-item" routerLink="/reihen2">Kleines 1x1 - Level 2</a>  
     </div>
+  </div>
 </nav>
 
 <router-outlet></router-outlet>

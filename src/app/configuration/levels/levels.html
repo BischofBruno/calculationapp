@@ -1,57 +1,65 @@
-<div class="hero-head container has-text-centered">
-    <button class="button is-link is-medium" (click)="l1()">Level 1</button>
-    <button class="button is-link is-medium" (click)="l2()">Level 2</button>
-    <button class="button is-link is-medium" (click)="l3()">Level 3</button>
-    <button class="button is-link is-medium" (click)="l4()">Level 4</button>
-    <button class="button is-link is-medium" (click)="l5()">Level 5</button>
-    <button class="button is-link is-medium" (click)="l6()">Level 6</button>
-    <button class="button is-link is-medium" (click)="l7()">Level 7</button>
-    <button class="button is-link is-medium" (click)="l8()">Level 8</button>
-</div>
+<section class="section">
+  <div class="container">
+      <div class="columns">
+        <div class="column is-half-desktop is-full-mobile has-background-link">
+          <div class="title is-4 is-info has-text-white">Einstellungen</div>
+          <div class="subtitle is-6 is-info has-text-white mt-2">Wähle bitte zuerst dein Level.</div>
+        </div>
+      </div>
 
-<div class="hero-head container has-text-centered mt-4">
-    <button class="button is-link is-medium" (click)="l9()">Level 9</button>
-    <button class="button is-link is-medium" (click)="l10()">Level 10</button>
-    <button class="button is-link is-medium" (click)="l11()">Level 11</button>
-    <button class="button is-link is-medium" (click)="l12()">Level 12</button>
-    <button class="button is-link is-medium" (click)="l13()">Level 13</button>
-    <button class="button is-link is-medium" (click)="l14()">Level 14</button>
-    <button class="button is-link is-medium" (click)="l15()">Level 15</button>
-    <button class="button is-link is-medium" (click)="l16()">Level 16</button>
-</div>
-
-<div class="hero-head container has-text-centered mt-4">
-    <button class="button is-link is-medium" (click)="l17()">Level 17</button>
-    <button class="button is-link is-medium" (click)="l18()">Level 18</button>
-    <button class="button is-link is-medium" (click)="l19()">Level 19</button>
-    <button class="button is-link is-medium" (click)="l20()">Level 20</button>
-    <button class="button is-link is-medium" (click)="l21()">Level 21</button>
-    <button class="button is-link is-medium" (click)="l22()">Level 22</button>
-    <button class="button is-link is-medium" (click)="l23()">Level 23</button>
-    <button class="button is-link is-medium" (click)="l24()">Level 24</button>
-</div>
-
-<div class="container mt-6">
-    <div class="columns has-background-info">
-      <div class="column is-one-third is-size-6">Level</div>
-      <div class="column is-auto is-size-6">{{ level }}</div>
+    <div class="columns is-multiline">
+        <div class="column is-12-mobile is-8-tablet is-6-desktop">
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l1()">Level 01</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l2()">Level 02</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l3()">Level 03</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l4()">Level 04</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l5()">Level 05</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l6()">Level 06</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l7()">Level 07</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l8()">Level 08</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l9()">Level 09</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l10()">Level 10</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l11()">Level 11</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l12()">Level 12</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l13()">Level 13</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l14()">Level 14</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l15()">Level 15</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l16()">Level 16</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l17()">Level 17</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l18()">Level 18</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l19()">Level 19</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l20()">Level 20</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l21()">Level 21</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l22()">Level 22</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l23()">Level 23</button>
+            <button class="button is-link is-medium is-responsive-medium mt-2" (click)="l24()">Level 24</button>
+        </div>
     </div>
-</div>
 
-<div class="container mt-4">
-    <div class="columns has-background-info">
-      <div class="column is-one-third is-size-6">Operationen</div>
-      <div class="column is-auto is-size-6">{{ operationen }}</div>
+    <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-primary">
+          Level:  {{ this.level }}
+        </div>
     </div>
-</div>
-
-<div class="container mt-4">
-    <div class="columns has-background-info">
-      <div class="column is-one-third is-size-6">Zahlenraum</div>
-      <div class="column is-auto is-size-6">{{ zahlenraum }}</div>
+    <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-primary">
+          Operationen:  {{ operationen }}
+        </div>
     </div>
-</div>
-
-<div class="container has-text-centered mt-6">
-    <button class="button is-link is-large" mat-button (click)="buttonClick()">Level übernehmen und starten ...</button>
-</div>
+    <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-primary">
+          Zahlenraum:  {{ zahlenraum }}
+        </div>
+    </div>
+    <div class="container">
+      <div class="columns mt-4">
+        <!-- Button nur anzeigen, wenn ein Level ausgewählt wurde -->
+        @if (level) {
+        <div class="column is-half-desktop is-full-mobile has-background-link">
+          <button class="button is-primary is-size-6-desktop is-size-7-mobile" mat-button (click)="buttonClick()">Level übernehmen und starten ...</button>
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

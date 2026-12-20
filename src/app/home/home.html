@@ -1,24 +1,30 @@
-<div class="uk-alert-success uk-padding">
-    <h1 class="uk-heading-large uk-text-emphasis uk-margin-remove uk-text-bold uk-text-center">Kopfrechnen üben mit diversen Varianten</h1>
-</div>
+<section class="hero is-small has-background-primary-light mx-4">
+    <div class="content">
+        <h1 class="has-text-link is-size-5-mobile is-size-2-desktop">Kopfrechnen - diverse Varianten</h1> 
+    </div>
+</section>
 
-<button class="button is-success uk-text-emphasis is-large is-fullwidth" routerLink="/reihen2">Kleines 1x1 - Level 2</button>
-<button class="button is-success uk-tile-success uk-text-emphasis is-light is-large is-fullwidth" routerLink="/configurationlevels">24 fixe Levels als Auswahl - ohne Benotung</button>
-<button class="button is-success uk-tile-success uk-text-emphasis is-large is-fullwidth" routerLink="/configurationtestlevels">20 fixe Levels als Auswahl - mit Benotung</button>
-<button class="button is-success uk-tile-success uk-text-emphasis is-light is-large is-fullwidth" routerLink="/configuration">Kopfrechnen üben - ohne Benotung</button>
-<button class="button is-success uk-tile-success uk-text-emphasis is-large is-fullwidth" routerLink="/configurationtest">Kopfrechnen mit Benotung</button>
+<section class="features mx-4">
+  @for (feature of features(); track feature.title) {
+    <div class="feature-card">
+      <h2 class="title is-size-5-mobile is-size-3-desktop has-text-primary">{{ feature.title }}</h2>
+      <p class="subtitle is-size-9-mobile is-size-6-desktop is-info">{{ feature.description }}</p>
+      <button [routerLink]="feature.link" class="button is-primary">
+        Start
+      </button>
+    </div>
+  }
+</section>
 
-<div class="uk-alert-success uk-padding uk-text-center uk-alert">
-    <a href="mailto:bruno.bischof@lernpark.com?subject=Rückmeldung%20zur%20Website%20Lernpark" class="uk-button uk-button-default">
-        <span uk-icon="mail" class="uk-margin-small-right"></span> Programmiert mit Angular, TypeScript und Node von Bruno Bischof, Wittenbach
-    </a>
-    <a href="mailto:bruno.bischof@lernpark.com?subject=Rückmeldung%20zur%20Website%Lernpark&body=Grüezi," class="uk-button uk-button-default">
-        <span uk-icon="mail" class="uk-margin-small-right"></span> Anregungen und Rückmeldungen / Kontakt aufnehmen
-    </a>
-</div>
-
-
-
-
+<footer class="footer">
+  <div class="content">
+    <p>
+      <strong>Calculationapp</strong> by <a href="mailto:bruno.bischof@lernpark.com">Bruno Bischof, Wittenbach</a>.
+      Programmiert mit Angular, TypeScript und Node.
+      Anregungen und Rückmeldungen
+      <a href="mailto:bruno.bischof@lernpark.com">Kontakt</a>.
+    </p>
+  </div>
+</footer>
 
 <router-outlet></router-outlet>

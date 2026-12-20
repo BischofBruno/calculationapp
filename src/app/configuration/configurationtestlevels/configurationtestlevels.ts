@@ -22,6 +22,7 @@ declare module '../../services/testlevels.service' {
   templateUrl: './configurationtestlevels.html',
 })
 export class Configurationtestlevels implements OnInit {
+
   // hier werden die Levels definiert, welche mit dem Interfac levelconfig.ts verknüpft werden
   levels: LevelTestConfig[] = [
     { id: 1, level: 'Level 1', operation: 2, summandMin: 2, summandMax: 50, minuendMin: 5, minuendMax: 30, subtrahendMin: 1, subtrahendMax: 20, faktorMin: 0, faktorMax: 0, divisorMin: 0, divisorMax: 0, Zahlenraum: 'bis 100', Operationen: 'Addition/Subtraktion', PunkteNoteVier: 25, PunkteNoteSechs: 50},
@@ -30,22 +31,31 @@ export class Configurationtestlevels implements OnInit {
     { id: 4, level: 'Level 4', operation: 3, summandMin: 7, summandMax: 100, minuendMin: 6, minuendMax: 150, subtrahendMin: 5, subtrahendMax: 100, faktorMin: 1, faktorMax: 4, divisorMin: 0, divisorMax: 0, Zahlenraum: 'bis 200', Operationen: 'Addition/Subtraktion und Multiplikation bis x4', PunkteNoteVier: 40, PunkteNoteSechs: 70},
     { id: 5, level: 'Level 5', operation: 2, summandMin: 8, summandMax: 150, minuendMin: 7, minuendMax: 200, subtrahendMin: 7, subtrahendMax: 120, faktorMin: 0, faktorMax: 0, divisorMin: 0, divisorMax: 0, Zahlenraum: 'bis 300', Operationen: 'Addition/Subtraktion', PunkteNoteVier: 40, PunkteNoteSechs: 70},
     { id: 6, level: 'Level 6', operation: 3, summandMin: 9, summandMax: 175, minuendMin: 8, minuendMax: 230, subtrahendMin: 8, subtrahendMax: 180, faktorMin: 1, faktorMax: 10, divisorMin: 0, divisorMax: 0, Zahlenraum: 'bis 350', Operationen: 'Addition/Subtraktion und Multiplikation bis x10', PunkteNoteVier: 50, PunkteNoteSechs: 80},
+    { id: 7, level: 'Level 7', operation: 2, summandMin: 10, summandMax: 250, minuendMin: 9, minuendMax: 300, subtrahendMin: 9, subtrahendMax: 200, faktorMin: 1, faktorMax: 10, divisorMin: 0, divisorMax: 0, Zahlenraum: 'bis 500', Operationen: 'Addition/Subtraktion', PunkteNoteVier: 50, PunkteNoteSechs: 80},
+    { id: 8, level: 'Level 8', operation: 3, summandMin: 12, summandMax: 250, minuendMin: 10, minuendMax: 500, subtrahendMin: 10, subtrahendMax: 500, faktorMin: 1, faktorMax: 12, divisorMin: 0, divisorMax: 0, Zahlenraum: 'bis 500', Operationen: 'Addition/Subtraktion und Multiplikation bis x12', PunkteNoteVier: 50, PunkteNoteSechs: 80},
+    { id: 9, level: 'Level 9', operation: 2, summandMin: 15, summandMax: 500, minuendMin: 12, minuendMax: 1000, subtrahendMin: 12, subtrahendMax: 1000, faktorMin: 0, faktorMax: 0, divisorMin: 0, divisorMax: 0, Zahlenraum: 'bis 1000', Operationen: 'Addition/Subtraktion', PunkteNoteVier: 60, PunkteNoteSechs: 90},
+    { id: 10, level: 'Level 10', operation: 3, summandMin: 16, summandMax: 500, minuendMin: 14, minuendMax:1000, subtrahendMin: 14, subtrahendMax: 1000, faktorMin: 2, faktorMax: 14, divisorMin: 0, divisorMax: 0, Zahlenraum: 'bis 1000', Operationen: 'Addition/Subtraktion und Multiplikation bis x14', PunkteNoteVier: 70, PunkteNoteSechs: 100},
+    { id: 11, level: 'Level 11', operation: 4, summandMin: 18, summandMax: 500, minuendMin: 16, minuendMax:1000, subtrahendMin: 16, subtrahendMax: 1000, faktorMin: 3, faktorMax: 15, divisorMin: 2, divisorMax: 10, Zahlenraum: 'bis 1000', Operationen: 'Addition/Subtraktion und Multiplikation bis x15, Division bis :10', PunkteNoteVier: 80, PunkteNoteSechs: 110},
+    { id: 12, level: 'Level 12', operation: 4, summandMin: 20, summandMax: 500, minuendMin: 18, minuendMax:1000, subtrahendMin: 18, subtrahendMax: 1000, faktorMin: 4, faktorMax: 20, divisorMin: 2, divisorMax: 15, Zahlenraum: 'bis 1000', Operationen: 'Addition/Subtraktion und Multiplikation bis x20, Division bis :15', PunkteNoteVier: 90, PunkteNoteSechs: 120},
   ];
 
   selectedLevel: LevelTestConfig | null = null;
   infoMessage: string = '';
 
   onLevelChange(event: any): void {
+
     const levelId = Number(event.target.value);
     this.selectedLevel = this.levels.find(l => l.id === levelId) || null;
 
     if (this.selectedLevel) {
       this.infoMessage = `Operationen: ${this.selectedLevel.Operationen}, Zahlenraum: ${this.selectedLevel.Zahlenraum}, Punkte für Note Vier: ${this.selectedLevel.PunkteNoteVier}, Punkte für Note Sechs: ${this.selectedLevel.PunkteNoteSechs}`;
       this.saveToSessionStorage(this.selectedLevel);
-    } else {
+      // Diese Methode wird aufgerufen, wenn ein Level ausgewählt wird
+      } else {
       this.infoMessage = '';
     }
   }
+
   // für den Namen mit Service, kann noch geändert werden
   private saveToSessionStorage(level: LevelTestConfig): void {
     sessionStorage.setItem('LevelTestConfig', JSON.stringify(level));

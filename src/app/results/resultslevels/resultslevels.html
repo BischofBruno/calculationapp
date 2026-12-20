@@ -1,72 +1,67 @@
-<div class="print-area">
-
-<div class="container mt-4">
-    <div class="columns has-background-success">
-        <div class="column is-one-third is-size-6"><strong>Übung mit Level</strong>
+<section class="section">
+  <div class="container">
+      <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-primary">
+          <div class="title is-4"><strong>Übung mit Level</strong></div>
+          <div class="title is-5">Level: <strong> {{ this.level }} </strong></div>
         </div>
-    </div>
-</div>
-
-<div class="container mt-4">
-    <div class="columns has-background-success">
-      <div class="column is-one-third is-size-6">Anzahl gelöste Aufgaben</div>
-      <div class="column is-auto is-size-6"><strong>{{ this.actualTaskNumber }}</strong></div>
-    </div>
-</div>
-  
-<div class="container mt-4">
-    <div class="columns has-background-success">
-      <div class="column is-one-third is-size-6">Richtig gelöste Aufgaben</div>
-      <div class="column is-auto is-size-6"><strong>{{ this.actualCorrect }}</strong></div>
-    </div>
-</div>
-  
-<div class="container mt-4">
-    <div class="columns has-background-success">
-      <div class="column is-one-third is-size-6">Falsch gelöste Aufgaben</div>
-      <div class="column is-auto is-size-6"><strong>{{ this.actualFalse }}</strong></div>
-    </div>
-</div>
-
-<div class="container mt-4">
-    <div class="columns has-background-success">
-      <div class="column is-one-third is-size-6">Übungszeit mm:ss</div>
-      <div class="column is-auto is-size-6"><strong> {{ formattedTime() }} </strong></div>
-    </div>
-</div>
-
-<div class="container mt-4">
-    <div class="columns has-background-success">
-      <div class="column is-one-third is-size-6">Datum</div>
-      <div class="column is-auto is-size-6"><strong> {{ jetzt | date:"EEEE, d. MMMM yyyy 'um' HH:mm 'Uhr'" }} </strong></div>
-    </div>
-</div>
-
-<div class="container mt-4">
-    <div class="columns has-background-info">
-      <div class="column is-one-third is-size-6">Level</div>
-      <div class="column is-auto is-size-6">{{ level }}</div>
-    </div>
-</div>
-
-<div class="container mt-4">
-    <div class="columns has-background-info">
-      <div class="column is-one-third is-size-6">Operationen</div>
-      <div class="column is-auto is-size-6">{{ operationen }}</div>
-    </div>
-</div>
-
-<div class="container mt-4">
-    <div class="columns has-background-info">
-      <div class="column is-one-third is-size-6">Zahlenraum</div>
-      <div class="column is-auto is-size-6">{{ zahlenraum }}</div>
-    </div>
-</div>
-
-</div>
-
-<div class="container mt-4">
-  <div class="container has-text-centered">
-    <button class="button is-info is-size-4" (click)="printOrSavePdf()">Drucken / Als PDF speichern</button>
+      </div>
   </div>
-</div>
+  <div class="container mt-4">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile notification is-primary">
+        Anzahl gestellter Aufgaben: {{ this.actualTaskNumber }}
+      </div>
+    </div>  
+  </div>
+  <div class="container">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile notification is-primary">
+        Richtig gelöste Aufgaben: {{ this.actualCorrect }}
+      </div>
+    </div>  
+  </div>
+  <div class="container">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile notification is-primary">
+        Falsch gelöste Aufgaben: {{ this.actualFalse }}
+      </div>
+    </div>  
+  </div>
+  <div class="container mt-4">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile notification is-primary">
+        Übungszeit mm:ss: <strong>{{ formattedTime() }}</strong>
+      </div>
+    </div>  
+  </div>
+  <div class="container mt-4">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile notification is-link">
+        Datum:  {{ jetzt | date:"EEEE, d. MMMM yyyy 'um' HH:mm 'Uhr'" }} 
+      </div>
+    </div>  
+  </div>
+  <div class="container">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile notification is-link">
+        Operationen: {{ operationen }}
+      </div>
+    </div>  
+  </div>
+  <div class="container">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile notification is-link">
+        Zahlenraum: {{ zahlenraum }}
+      </div>
+    </div>  
+  </div>
+  <div class="container mt-4">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile notification" placeholder="">
+        <button class="button is-link is-size-7-mobile is-size-4-desktop" (click)="printOrSavePdf()">Drucken / Als PDF speichern</button>
+      </div>    
+      </div>
+    </div>
+</section>
+  

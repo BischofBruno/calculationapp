@@ -34,7 +34,6 @@ export class Resultstestlevels {
   private faktorMax!: number;
   private divisorMin!: number;
   private divisorMax!: number;
-  private Operationen!: string;
   private punkteNoteSechs!: number;
   private punkteNoteVier!: number;
   private numberOperation!: number;
@@ -115,7 +114,7 @@ export class Resultstestlevels {
     this.numberOperation = number('operation')
     this.punkteNoteVier = number('PunkteNoteVier');
     this.punkteNoteSechs = number('PunkteNoteSechs');
-    this.Operationen = String(level['Operationen'] ?? '');
+    this.operationen = String(level['Operationen'] ?? '');
     this.zahlenraum = String(level['Zahlenraum'] ?? '');
     }
   }

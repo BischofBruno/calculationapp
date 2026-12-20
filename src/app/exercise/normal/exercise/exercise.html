@@ -1,68 +1,125 @@
-<div class="container">
-  <div class="notification is-primary">
-    <h2>Rechnung</h2>
+<section class="section">
+  <div class="container">
+      <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-primary">
+          <h2>Rechnung</h2>
+        </div>
+      </div>
   </div>
-</div>
-
-<div class="container">
-  <div class="notification is-link">
-    <h2 class="title"> {{ task.arg1 }} {{ task.operand }} {{ task.arg2 }} = </h2>
+  <div class="container">
+      <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-link">
+          <h2 class="title"> {{ task.arg1 }} {{ task.operand }} {{ task.arg2 }} = </h2>
+        </div>
+      </div>
   </div>
-</div>
+  <div class="container mt-4">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile notification is-primary">
+        <h2>Dein Resultat</h2>
+        <button class="button is-link" (click)="buttonClick()">dann Return oder Click me!</button>
+        <input class="input is-large" (keydown.enter)="buttonClick()" [(ngModel)]="textfield" placeholder="">
+      </div>
+    </div>  
+  </div>
+  <div class="container">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile notification is-primary is-small">
+        Information: {{ meldung }}
+      </div>
+    </div>  
+  </div>  
+  <div class="container mt-4">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile notification is-primary is-small">
+        <app-timer></app-timer>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile notification is-primary is-small">
+        Name:  {{ name}}
+      </div>
+    </div>  
+  </div>
+  <div class="container mt-4">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile notification is-primary is-small">
+        Anzahl gestellter Aufgaben: {{ this.actualTaskNumber }}
+      </div>
+    </div>  
+  </div>
+  <div class="container">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile notification is-primary is-small">
+        Richtig gelöste Aufgaben: {{ this.actualCorrect }}
+      </div>
+    </div>  
+  </div>
+  <div class="container">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile notification is-primary is-small">
+        Falsch gelöste Aufgaben: {{ this.actualFalse }}
+      </div>
+    </div>  
+  </div>
+  <div class="container mt-4">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile notification is-link is-small">
+        @if (numberOperation > 0) {
+        Summanden: {{ summandMin }} bis {{ summandMax }}
+        }
+      </div>
+    </div>  
+  </div>
+  <div class="container">
+    <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-link is-small">
+          @if (numberOperation > 1) {
+          Minuend: {{ minuendMin }} bis {{ minuendMax }}
+          }
+        </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-link is-small">
+          @if (numberOperation > 1) {
+          Subtrahend: {{ subtrahendMin }} bis {{ subtrahendMax }}
+          }
+        </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile notification is-link is-small">
+        @if (numberOperation > 2) {
+        Faktoren: {{ faktorMin }} bis {{ faktorMax }}
+        }
+      </div>
+    </div>  
+  </div>
+  <div class="container">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile notification is-link is-small">
+         @if (numberOperation > 3) {
+        Divisor: {{ divisorMin }} bis {{ divisorMax }}
+        }
+      </div>
+    </div>  
+  </div>
+  <div class="container">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile notification is-link is-small">
+        Anzahl der Operationen: {{ numberOperation }}
+      </div>
+    </div>  
+  </div>
   
-<div class="container">
-  <div class="notification is-primary">
-    <h2>Dein Resultat</h2>
-    <button class="button is-link" (click)="buttonClick()">dann Return oder Click me!</button>
-    <input class="input is-large" (keydown.enter)="buttonClick()" [(ngModel)]="textfield" placeholder="">
-  </div>
-</div>
-
-<div class="container">
-  <div class="notification is-primary is-small" placeholder="">
-    {{ name}} - {{ meldung }}
-  </div>
-</div>  
-
-<div class="container">
-  <div class="notification is-primary is-small">
-    <app-timer></app-timer>
-  </div>
-</div>
-
-<div class="container mt-4">
-  <div class="columns has-background-primary has-text-black">
-    <div class="column is-one-sixth">Anzahl gestellter Aufgaben</div>
-    <div class="column is-one-sixth">{{ this.actualTaskNumber }}</div>
-    <div class="column is-one-sixth">Richtig gelöste Aufgaben</div>
-    <div class="column is-one-sixth">{{ this.actualCorrect }}</div>
-    <div class="column is-one-sixth">Falsch gelöste Aufgaben</div>
-    <div class="column is-one-sixth">{{ this.actualFalse }}</div>
-  </div>
-</div>  
-
-<div class="container mt-4">
-  <div class="columns has-background-link has-text-white">
-    <div class="column is-one-sixth">Summanden</div>
-    <div class="column is-one-sixth">{{ summandMin }} bis {{ summandMax }}</div>
-    <div class="column is-one-sixth">Minuend</div>
-    <div class="column is-one-sixth">{{ minuendMin }} bis {{ minuendMax }}</div>
-    <div class="column is-one-sixth">Subtrahend</div>
-    <div class="column is-one-sixth">{{ subtrahendMin }} bis {{ subtrahendMax }}</div>
-  </div>
-
-  <div class="columns has-background-link has-text-white">
-    <div class="column is-one-sixth">Faktoren</div>
-    <div class="column is-one-sixth">{{ faktorMin }} bis {{ faktorMax }}</div>
-    <div class="column is-one-sixth">Divisor</div>
-    <div class="column is-one-sixth">{{ divisorMin }} bis {{ divisorMax }}</div>
-    <div class="column is-one-sixth">Anzahl der Operationen</div>
-    <div class="column is-one-sixth">{{ numberOperation }}</div>
-  </div>
-</div>
-  
-<div class="container mt-4">
-  <div class="container has-text-centered">
-  <button class="button is-link is-large" mat-button (click)="zumResultat()">Übung abschliessen und zum Resultat ...</button>
-  </div>
-</div>
+  <div class="container mt-4">
+    <div class="columns">
+        <button class="column is-half-desktop is-full-mobile button is-primary is-left" style="text-align: left;" mat-button (click)="zumResultat()">Übung abschliessen und zum Resultat ...</button>
+      </div>
+    </div>
+</section>

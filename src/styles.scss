@@ -59,3 +59,12 @@ body {
     background: white;
     color: black;
   }
+
+  /* Auf Mobilgeräten (bis 768px) kleiner darstellen */
+@media screen and (max-width: 768px) {
+  .button.is-medium {
+    font-size: 0.75rem;      /* entspricht is-small */
+    padding: 0.25em 0.75em;  /* entspricht is-small */
+  }
+}
+

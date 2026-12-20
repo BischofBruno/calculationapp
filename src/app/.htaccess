@@ -1,0 +1,11 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Wenn die angeforderte Datei oder das Verzeichnis existiert, direkt ausliefern
+    RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -f [OR]
+    RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI} -d
+    RewriteRule ^.*$ - [NC,L]
+
+    # Alle anderen Anfragen auf index.csr.html umleiten
+    RewriteRule ^(.*) index.csr.html [NC,L]
+</IfModule>

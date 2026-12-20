@@ -36,6 +36,11 @@ export class Levels implements OnInit {
   private zahlenraum!: string;
   private operationen!: string;
   private level!: number;
+
+  // Diese Methode wird aufgerufen, wenn ein Level ausgewählt wird
+  onlevel(level: number) {
+    this.level = level;
+  }   
   
   constructor(
     private router: Router) { }

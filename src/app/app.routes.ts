@@ -1,6 +1,4 @@
-import { NgModule } from '@angular/core';
-import { Routes, RouterModule } from '@angular/router';
-import { App } from './app';
+import { Routes } from '@angular/router';
 import { Home } from './home/home';
 
 import { Configuration } from './configuration/normal/configuration';
@@ -28,9 +26,10 @@ import { Countertestlevel } from './time/countertestlevel/countertestlevel';
 
 
 export const routes: Routes = [ 
-  { path: '', component: App }, 
+  { path: '', redirectTo: '/home', pathMatch: 'full' },
   { path: 'home', component: Home },
   
+     
   { path: 'configuration', component: Configuration },
   { path: 'configurationtest', component: Configurationtest },
   { path: 'configurationlevels', component: Levels },
@@ -53,7 +52,7 @@ export const routes: Routes = [
   { path: 'timer' , component: Timer },
   { path: 'counter' , component: Counter },
   { path: 'countertestlevel' , component: Countertestlevel },
-  
+
   { path: '**', redirectTo: '' },      
  
 ];

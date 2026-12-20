@@ -3,7 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { finalize } from 'rxjs';
 import { CoreService } from '../../services/core.service';
 import { FormsModule } from '@angular/forms';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
 
 declare module '../../services/core.service' {
@@ -20,7 +20,7 @@ declare module '../../services/core.service' {
 
 
 @Component({
-  imports: [ FormsModule, RouterOutlet ],
+  imports: [ FormsModule, RouterOutlet, RouterLink ],
   selector: 'app-configuration',
   styleUrl: './configuration.scss',
   templateUrl: './configuration.html',

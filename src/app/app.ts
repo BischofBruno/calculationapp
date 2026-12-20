@@ -1,18 +1,24 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { RouterLink } from '@angular/router';
-import { RouterModule } from '@angular/router';
+import { RouterOutlet, RouterLink } from '@angular/router';
+import { isActive, Router, RouterModule } from '@angular/router';
 
 
 
 @Component({
-  imports: [MatButtonModule, RouterLink, RouterModule], 
+  imports: [RouterOutlet, MatButtonModule, RouterLink, RouterModule ], 
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('calculationapp');
-  
 
+export class App {
+  private readonly router = inject(Router);
+  protected readonly startseiteAktiv = isActive('/', this.router, { paths: 'exact' });
+  protected readonly title = signal('calculationapp');
+
+  isMenuOpen: boolean = false;
+  toggleMenu(): void {
+    this.isMenuOpen = !this.isMenuOpen;
   }
+}

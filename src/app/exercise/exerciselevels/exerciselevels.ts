@@ -45,6 +45,22 @@ export class Exerciselevels implements OnInit {
 
   private valuesResults!: [];
 
+  isSummandValid(): boolean {
+  return typeof this.summandMin === 'number' && !Number.isNaN(this.summandMin);
+  }
+  isMinuendValid(): boolean {
+  return typeof this.minuendMin === 'number' && !Number.isNaN(this.minuendMin);
+  }
+  isSubtrahendValid(): boolean {
+  return typeof this.subtrahendMin === 'number' && !Number.isNaN(this.subtrahendMin);
+  }
+  isFaktorValid(): boolean {
+  return typeof this.faktorMin === 'number' && !Number.isNaN(this.faktorMin);
+  }
+  isDivisorValid(): boolean {
+  return typeof this.divisorMin === 'number' && !Number.isNaN(this.divisorMin);
+  }
+
    
   constructor(
     private router: Router) { 

@@ -1,19 +1,38 @@
-<div class="uk-alert has-text-white uk-background-primary uk-padding uk-dark has-text-centered mt-4 uk-text-large">
-  <label for="levelSelect">Wähle bitte dein Level:</label>
-  <select class="uk-alert uk-text-large has-text-centered mt-4" id="levelSelect" (change)="onLevelChange($event)">
-    <option value="">-- Bitte wählen --</option>
-    @for (level of levels; track level.id) {
-      <option [value]="level.id">{{ level.level }}</option>
-    }
-  </select>
-
-  @if (infoMessage) {
-    <div class="info-message">
-      {{ infoMessage }}
+<section class="section">
+  <div class="container">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile has-background-link">
+        <div class="title is-4 is-info has-text-white">Wähle bitte dein Level:</div>
+      </div>
     </div>
-  }
-</div>
+  </div>
 
-<div class="container has-text-centered mt-4">
-    <button class="button has-text-white uk-background-primary" mat-button (click)="buttonClick()">Änderungen übernehmen und üben</button>
-</div>
+  <div class="container">
+    <div class="columns">
+      <div class="column notification is-half-desktop is-full-mobile has-background-primary p-4 has-text-left is-size-5 mt-4">
+      <label for="levelSelect" class="is-size-6-mobile is-size-5-desktop">Wähle bitte dein Level:</label>
+        <select class="notification is-size-6-desktop is-size-7-mobile has-text-centered mt-4" id="levelSelect" (change)="onLevelChange($event)">
+          <option value="">-- Bitte wählen --</option>
+          @for (level of levels; track level.id) {
+          <option [value]="level.id">{{ level.level }}</option>
+          }
+        </select>
+
+        @if (infoMessage) {
+        <div class="info-message is-size-6-desktop is-size-7-mobile">
+          {{ infoMessage }}
+        </div>
+        }
+      </div>  
+    </div>  
+  </div>
+  @if (selectedLevel) {
+  <div class="container">
+    <div class="columns mt-4">
+      <div class="column is-half-desktop is-full-mobile has-background-link">
+        <button class="button is-primary is-size-6-desktop is-size-7-mobile" mat-button (click)="buttonClick()">Änderungen übernehmen und üben</button>
+      </div>
+    </div>
+  </div>
+  }
+</section>
