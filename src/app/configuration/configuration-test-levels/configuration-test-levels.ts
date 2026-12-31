@@ -1,6 +1,26 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { LevelTestConfig } from '../../interfaces/leveltestconfig';
+
+
+interface LevelTestConfig {
+    id: number;
+  level: string;
+  operation: number;
+  summandMin: number;
+  summandMax: number;
+  minuendMin: number;
+  minuendMax: number;
+  subtrahendMin: number;
+  subtrahendMax: number;
+  faktorMin: number;
+  faktorMax: number;
+  divisorMin: number;
+  divisorMax: number;
+  Zahlenraum: string;
+  Operationen: string;
+  PunkteNoteVier: number;
+  PunkteNoteSechs: number  
+}
 
 @Component({
   imports: [ ],
