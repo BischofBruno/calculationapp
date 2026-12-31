@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 
 
 interface LevelTestConfig {
-    id: number;
+  id: number;
   level: string;
   operation: number;
   summandMin: number;
