@@ -1,0 +1,56 @@
+<section class="section">
+  <div class="container">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile has-background-link">
+        <div class="title is-4 is-info has-text-white">20 fixe Level stehen zur Wahl.</div>
+      </div>
+    </div>
+  </div>
+  <div class="container mt-4">
+    <div class="columns">
+      <div class="column notification is-half-desktop is-full-mobile has-background-primary p-4 has-text-left is-size-5">
+        <label class="is-size-6-mobile is-size-5-desktop">Bitte gib deinen Namen ein:</label>
+        <div class="columns is-multiline mt-2">
+        <input class="notification is-size-7-desktop is-size-8-mobile ml-2" 
+        type="text" placeholder=".." (input)="onNameInput($event)" [value]="name" />
+        </div>
+      </div>
+    </div>  
+  </div>
+  
+  @if (name) {
+  <div class="container mt-4">
+    <div class="columns">
+      <div class="column notification is-half-desktop is-full-mobile has-background-primary p-4 has-text-left is-size-5">
+      <div class="is-size-8-mobile is-size-6-desktop mt-1">Es stehen 20 Levels zur Verfügung.</div>
+      <div class="is-size-8-mobile is-size-6-desktop mt-3">Jede Übung dauert fix 6 Minuten.</div>
+      <div for="levelSelect" class="is-size-5-mobile is-size-4-desktop mt-5"><strong>Wähle bitte dein Level:</strong></div>
+      <div class="columns is-multiline mt-4">
+        <select class="notification is-size-7-desktop is-size-8-mobile has-text-centered ml-2" id="levelSelect" (change)="onLevelChange($event)">
+          <option value="">-- Bitte wählen --</option>
+          @for (level of levels; track level.id) {
+          <option [value]="level.id">{{ level.level }}</option>
+          }
+        </select>
+      </div>
+
+        @if (infoMessage) {
+        <div class="info-message is-size-6-desktop is-size-7-mobile">
+          {{ infoMessage }}
+        </div>
+        }
+      </div>  
+    </div>  
+  </div>
+}
+
+  @if (selectedLevel) {
+  <div class="container mt-4">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile has-background-link">
+        <button class="button is-primary is-size-6-desktop is-size-7-mobile" mat-button (click)="buttonClick()">Änderungen übernehmen und üben</button>
+      </div>
+    </div>
+  </div>
+  }
+</section>

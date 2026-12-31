@@ -10,9 +10,15 @@ describe('Counter', () => {
       imports: [Counter],
     }).compileComponents();
 
+    // 1. Zuerst: fixture erstellen
     fixture = TestBed.createComponent(Counter);
     component = fixture.componentInstance;
-    await fixture.whenStable();
+
+    // 2. Dann: Input setzen
+    fixture.componentRef.setInput('startSeconds', 10);
+
+    // 3. Zuletzt: Change Detection auslösen
+    fixture.detectChanges();
   });
 
   it('should create', () => {

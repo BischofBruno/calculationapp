@@ -1,0 +1,35 @@
+<section class="section">
+  <div class="container">
+    <div class="columns">
+        <div class="column is-half-desktop is-full-mobile has-background-link">
+          <div class="title is-5 is-info has-text-white">Kleines 1x1 - Trainer</div>
+      </div>
+    </div>
+  </div>
+  <div class="container mt-5">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile has-background-primary">
+        <div class="title is-5 is-primary">Aufgabe</div>
+        <span class="tag is-light text is-primary is-size-3-desktop is-size-5-tablet is-size-6-mobile mt-1">{{ randomRow() }} * {{ randomFactor() }} = </span>
+        <input class="tag is-light text is-primary is-size-3-desktop is-size-5-tablet is-size-6-mobile mt-1"
+          type="number" 
+          [(ngModel)]="userAnswer" 
+          (keyup.enter)="checkAnswer()"
+          placeholder="Deine Antwort"
+        />
+      <button class="button is-link is-size-3-desktop is-size-5-tablet is-size-6-mobile mt-2" (click)="checkAnswer()">Return oder Click me!</button>
+      </div>
+    </div>
+  </div>
+  <div class="container mt-4">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile has-background-link">
+        @if (feedback()) {
+          <div class="alert title is-6 is-info has-text-white">{{ feedback() }}</div>
+        }
+        <div class="alert title is-6 is-info has-text-white">Richtige Antworten: {{ correctCount() }}</div>
+         <div class="alert title is-6 is-info has-text-white">Falsche Antworten: {{ falseCount() }}</div>
+      </div>
+    </div>
+  </div> 
+</section>

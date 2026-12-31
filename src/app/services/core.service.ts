@@ -22,11 +22,11 @@ export class CoreService {
     this.defaultValues.push(new FormType('Wie gross dürfen die Summanden höchstens sein?', "400"));
     this.defaultValues.push(new FormType('Wie gross soll der Minuend mindestens sein?', "30"));
     this.defaultValues.push(new FormType('Wie gross darf der Minuend höchstens sein?', "300"));
-    this.defaultValues.push(new FormType('Wie gross darf der Subtrahend mindestens sein?', "5"));
+    this.defaultValues.push(new FormType('Wie gross soll der Subtrahend mindestens sein?', "5"));
     this.defaultValues.push(new FormType('Wie gross darf der Subtrahend höchstens sein?', "60"));
-    this.defaultValues.push(new FormType('Wie gross dürfen die Faktoren mindestens sein?', "3"));
+    this.defaultValues.push(new FormType('Wie gross sollen die Faktoren mindestens sein?', "3"));
     this.defaultValues.push(new FormType('Wie gross dürfen die Faktoren höchstens sein?', "20"));
-    this.defaultValues.push(new FormType('Wie gross darf der Divisor mindestens sein?', "2"));
+    this.defaultValues.push(new FormType('Wie gross soll der Divisor mindestens sein?', "2"));
     this.defaultValues.push(new FormType('Wie gross darf der Divisor höchstens sein?', "15"));
     this.defaultValues.push(new FormType('alle(4), ohne Div(3), Add/Subt(2), nur Add(1)', "4"));
   }

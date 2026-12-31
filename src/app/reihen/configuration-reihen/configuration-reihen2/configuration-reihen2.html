@@ -1,0 +1,26 @@
+<section class="section">
+  <div class="container">
+      <div class="columns">
+        <div class="column is-half-desktop is-full-mobile has-background-link">
+        <div class="title is-4 is-info has-text-white"><strong>Wähle deine Reihe</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="container mt-5">
+    <div class="columns">
+      <select class="column notification is-half-desktop is-full-mobile has-background-primary p-4 has-text-left is-size-3" [value]="ausgewaehlteReihe()" (change)="onAuswahl($event)">
+        @for (reihe of reihen; track reihe) {
+          <option [value]="reihe">{{ reihe }}er Reihe</option>
+        }
+      </select>
+    </div>
+  </div>
+  <div class="container mt-4">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile has-background-link">
+        <button class="button is-primary is-size-6-desktop is-size-7-mobile" (click)="starteUebung()">Übung starten</button>
+    </div>
+    </div>
+  </div>
+</section>
+

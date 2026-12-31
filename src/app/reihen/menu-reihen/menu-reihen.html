@@ -1,0 +1,26 @@
+<section class="footer is-small mx-4">
+    <div class="content">
+        <h1 class="has-text-link is-size-5-mobile is-size-2-desktop">Kleines EinMalEins</h1> 
+    </div>
+</section>
+
+<section class="features mx-4">
+  @for (feature of features(); track feature.title) {
+    <div class="feature-card">
+      <h2 class="title is-size-5-mobile is-size-3-desktop has-text-primary">{{ feature.title }}</h2>
+      <p class="subtitle is-size-9-mobile is-size-6-desktop is-info mt-4">{{ feature.description1 }}</p>
+      <p class="subtitle is-size-9-mobile is-size-6-desktop is-info">{{ feature.description2 }}</p>
+      <button [routerLink]="feature.link" class="button is-primary">
+        Start
+      </button>
+    </div>
+  }
+</section>
+
+<footer class="footer">
+  <div class="content">
+    
+  </div>
+</footer>
+
+<router-outlet></router-outlet>

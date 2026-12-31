@@ -1,0 +1,47 @@
+<section class="section">
+  <div class="container">
+    <div class="columns">
+        <div class="column is-half-desktop is-full-mobile has-background-link">
+          <div class="title is-5 is-info has-text-white">Übung: {{ reihe() }}er Reihe Level2</div>
+      </div>
+    </div>
+  </div>
+
+    <div class="container mt-4">
+      @for (aufgabe of aufgaben(); track aufgabe.id) {
+      <div >
+        <span class="tag is-light text is-link is-size-3-desktop is-size-5-tablet is-size-6-mobile mt-1">{{ aufgabe.faktor }} × {{ reihe() }} =</span>
+        <div class="tag is-info is-light is-size-3-desktop is-size-5-tablet is-size-6-mobile"
+          (dragover)="onDragOver($event)"
+          (drop)="onDrop($event, aufgabe)">
+          {{ aufgabe.geloest ? aufgabe.ergebnis : '?' }}
+        </div>
+      </div>
+    }
+  </div>
+  
+  <div class="container">
+    <div class="columns is-multiline">  
+      <div class="column is-12-mobile is-10-tablet is-8-desktop mt-1">      
+        @for (ergebnis of ergebnisse(); track $index) {
+          <div class="tag is-link is-size-7-mobile is-size-6-touch is-size-5-tablet is-size-5-desktop is-size-4-widescreen is-size-4-fullhd mt-1 mx-1"
+            draggable="true"
+            (dragstart)="onDragStart($event, ergebnis)">
+            {{ ergebnis }}
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+  <div class="container mt-1">
+    <div class="columns">
+      <div class="column is-half-desktop is-full-mobile has-background-link">
+        @if (meldung(); as msg) {
+        <div class="alert title is-6 is-info has-text-white" [class.alert-success]="msg.startsWith('Richtig')" [class.alert-danger]="msg.startsWith('Falsch')">
+        {{ msg }}
+        </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

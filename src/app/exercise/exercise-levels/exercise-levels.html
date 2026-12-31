@@ -1,0 +1,102 @@
+<section class="section">
+  <div class="container">
+      <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-primary">
+          <h2>Rechnung</h2>
+        </div>
+      </div>
+      <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-link">
+          <h2 class="title"> {{ task?.arg1 }} {{ task?.operand }} {{ task?.arg2 }} = </h2>
+        </div>
+      </div>
+      <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-primary">
+          <h2>Dein Resultat</h2>
+          <input class="input is-large" (keydown.enter)="buttonClick()" [value]="textfield" (input)="textfield = $any($event.target).value" placeholder="">
+          <button class="button is-size-5-desktop is-size-6-tablet is-size-6-mobile is-link" (click)="buttonClick()">dann Return oder Click me!</button>
+        </div>
+      </div>
+      <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-primary" placeholder="">
+          Information: {{ meldung }}
+        </div>
+      </div>
+      <div class="columns mt-1">
+        <div class="column is-half-desktop is-full-mobile notification is-primary">
+          <app-timer></app-timer>  
+        </div>
+      </div>
+      <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-primary">
+          Level:  {{ this.level }}
+        </div>
+      </div>
+      <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-primary">
+           Anzahl gestellter Aufgaben:  {{ this.actualTaskNumber }}
+        </div>
+      </div>
+      <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-primary">
+           Richtig gelöste Aufgaben: {{ this.actualCorrect }}
+        </div>
+      </div>
+      <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-primary">
+           Falsch gelöste Aufgaben: {{ this.actualFalse }}
+        </div>
+      </div>
+      <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-link is-light mt-1">
+          @if (isSummandValid()) {
+            Summanden: {{ summandMin }} bis {{ summandMax }}
+          }
+        </div>
+      </div>
+      <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-link is-light">
+          @if (isMinuendValid()) {
+           Minuend: {{ minuendMin }} bis {{ minuendMax }}
+          }
+        </div>
+      </div>
+      <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-link is-light">
+          @if (isSubtrahendValid()) {
+           Subtrahend: {{ subtrahendMin }} bis {{ subtrahendMax }}
+          }
+        </div>
+      </div>
+      <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-link is-light">
+          @if (isFaktorValid()) {
+           Faktoren: {{ faktorMin }} bis {{ faktorMax }}
+          }
+        </div>
+      </div>
+      <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-link is-light">
+          @if (isDivisorValid()) {
+           Divisor: {{ divisorMin }} bis {{ divisorMax }}
+          }
+        </div>
+      </div>
+      <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-link is-light">
+           Anzahl der Operationen: {{ numberOperation }}
+        </div>
+      </div>
+      <div class="columns">
+        <div class="column is-half-desktop is-full-mobile notification is-link is-light">
+           Zahlenraum: {{ this.zahlenraum }}
+        </div>
+      </div>  
+    </div>
+
+  <div class="container mt-4">
+      <div class="columns">  
+        <button class="column is-half-desktop is-full-mobile button is-primary is-size-5-desktop is-size-6-tablet is-size-6-mobile" style="text-align: left;" mat-button (click)="zumResultat()">Übung abschliessen - Resultat</button>
+      </div>
+  </div>
+</section>
